@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CineScope – pick a mood, spin for a surprise, build a watchlist. Discover movies, TV and anime, with trailers and where to stream.">
+    <meta name="theme-color" content="#0c0b12">
+    <title>CineScope – Discover Movies, TV & Anime</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://image.tmdb.org">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="intro" id="introOverlay" aria-hidden="true">
+        <div class="intro-logo"><span class="logo-mark"></span>cine<b>scope</b></div>
+    </div>
+
+    <header class="nav-wrap">
+        <nav class="nav" aria-label="Main">
+            <a class="logo" id="logoBtn" href="./" aria-label="CineScope home"><span class="logo-mark"></span>cine<b>scope</b></a>
+            <button class="nav-search" id="openSearch" type="button" aria-label="Open search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <span class="ns-text">Search movies, shows, anime…</span>
+                <kbd>/</kbd>
+            </button>
+            <div class="nav-actions">
+                <button class="nav-btn" id="browseBtn" type="button"><span aria-hidden="true">🧭</span><span class="nb-text">Browse</span></button>
+                <button class="nav-btn" id="surpriseBtn" type="button"><span aria-hidden="true">🎲</span><span class="nb-text">Surprise me</span></button>
+                <button class="nav-btn" id="accBtn" type="button" hidden aria-label="Account"><span aria-hidden="true">👤</span><span class="nb-text" id="accText">Sign in</span></button>
+                <button class="nav-btn" id="wlBtn" type="button" aria-label="Open watchlist"><span aria-hidden="true">♥</span><span class="wl-count" id="wlCount">0</span></button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <div id="homeView">
+            <section class="hero" id="heroBanner" aria-label="Featured">
+                <div class="hero-bg" id="heroBg"></div>
+                <div class="hero-wash"></div>
+                <div class="container hero-grid">
+                    <div class="hero-copy" id="heroCopy">
+                        <div class="hero-badge" id="heroBadge">FEATURED</div>
+                        <h1 class="hero-title" id="heroTitle">Loading…</h1>
+                        <div class="hero-meta" id="heroMeta"></div>
+                        <p class="hero-overview" id="heroOverview"></p>
+                        <div class="hero-actions">
+                            <button class="btn-solid" id="heroPlayBtn" type="button">▶ Details &amp; trailer</button>
+                            <button class="btn-ghost" id="heroWlBtn" type="button" data-fav data-key=""><span class="wl-ic" aria-hidden="true">♥</span> <span class="wl-tx">Watchlist</span></button>
+                        </div>
+                        <div class="hero-progress" id="heroProgress" aria-label="Featured slides"></div>
+                    </div>
+                    <div class="hero-stack" id="heroStack" aria-label="Featured posters"></div>
+                </div>
+            </section>
+
+            <section class="mood reveal" aria-label="Mood picker">
+                <div class="container">
+                    <div class="filter-bar">
+                        <h2 class="mood-title">What's the mood tonight?</h2>
+                        <div class="sort-field">
+                            <label for="sortSelect">Sort rows by</label>
+                            <div class="select-wrap"><select id="sortSelect"><option value="rating">Top rated</option><option value="popular">Most popular</option><option value="new">Newest</option></select></div>
+                        </div>
+                    </div>
+                    <div class="mood-chips" id="moodChips"></div>
+                </div>
+            </section>
+
+            <section class="section reveal" id="continueSection" hidden>
+                <div class="container">
+                    <div class="section-head">
+                        <div><h2 class="section-title">Continue watching</h2><span class="section-sub">Pick up where you left off</span></div>
+                        <div class="row-nav"><button type="button" data-dir="-1" aria-label="Scroll left">←</button><button type="button" data-dir="1" aria-label="Scroll right">→</button></div>
+                    </div>
+                    <div class="movie-grid" id="continueGrid"></div>
+                </div>
+            </section>
+
+            <section class="section reveal" id="trendingSection">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="section-num" aria-hidden="true">01</span>
+                        <div><h2 class="section-title">Trending this week</h2><span class="section-sub">What everyone's watching</span></div>
+                        <div class="row-nav"><button type="button" data-dir="-1" aria-label="Scroll left">←</button><button type="button" data-dir="1" aria-label="Scroll right">→</button></div>
+                    </div>
+                    <div class="movie-grid" id="trendingGrid"></div>
+                </div>
+            </section>
+
+            <section class="section reveal" id="popularSection">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="section-num" aria-hidden="true">02</span>
+                        <div><h2 class="section-title">Movies</h2><span class="section-sub" data-mood-sub>Highest rated of all time</span></div>
+                        <div class="row-nav"><button type="button" data-dir="-1" aria-label="Scroll left">←</button><button type="button" data-dir="1" aria-label="Scroll right">→</button></div>
+                    </div>
+                    <div class="movie-grid" id="popularGrid"></div>
+                </div>
+            </section>
+
+            <section class="section reveal" id="tvSection">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="section-num" aria-hidden="true">03</span>
+                        <div><h2 class="section-title">TV shows</h2><span class="section-sub" data-mood-sub>Highest rated of all time</span></div>
+                        <div class="row-nav"><button type="button" data-dir="-1" aria-label="Scroll left">←</button><button type="button" data-dir="1" aria-label="Scroll right">→</button></div>
+                    </div>
+                    <div class="movie-grid" id="tvGrid"></div>
+                </div>
+            </section>
+
+            <section class="section reveal" id="animeSection">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="section-num" aria-hidden="true">04</span>
+                        <div><h2 class="section-title">Anime</h2><span class="section-sub" data-mood-sub>Highest rated of all time</span></div>
+                        <div class="row-nav"><button type="button" data-dir="-1" aria-label="Scroll left">←</button><button type="button" data-dir="1" aria-label="Scroll right">→</button></div>
+                    </div>
+                    <div class="movie-grid" id="animeGrid"></div>
+                </div>
+            </section>
+
+            <section class="section reveal" id="comingSection">
+                <div class="container">
+                    <div class="section-head">
+                        <span class="section-num" aria-hidden="true">05</span>
+                        <div><h2 class="section-title">Coming soon</h2><span class="section-sub">Tap ♥ to save a release. We'll flag it here when it's out</span></div>
+                        <div class="row-nav"><button type="button" data-dir="-1" aria-label="Scroll left">←</button><button type="button" data-dir="1" aria-label="Scroll right">→</button></div>
+                    </div>
+                    <div class="movie-grid" id="comingGrid"></div>
+                </div>
+            </section>
+        </div>
+
+        <div id="browseView" class="browse-view detail-view" hidden>
+            <div class="container">
+                <div class="browse-head"><h1 class="browse-title">Browse everything</h1><span class="section-sub" id="browseCount"></span></div>
+                <div class="mood-chips" role="group" aria-label="Type">
+                    <button type="button" class="chip active" data-btype="movie">Movies</button>
+                    <button type="button" class="chip" data-btype="tv">TV shows</button>
+                    <button type="button" class="chip" data-btype="anime">Anime</button>
+                </div>
+                <div class="browse-filters" id="browseFilters">
+                    <div class="field"><label class="field-label" for="bGenre">Genre</label><div class="select-wrap"><select id="bGenre"><option value="">All genres</option></select></div></div>
+                    <div class="field"><label class="field-label" for="bYear">Year</label><div class="select-wrap"><select id="bYear"><option value="">Any year</option><option value="2020">2020s</option><option value="2010">2010s</option><option value="2000">2000s</option><option value="1990">1990s</option><option value="pre">Before 1990</option></select></div></div>
+                    <div class="field"><label class="field-label" for="bRating">Rating</label><div class="select-wrap"><select id="bRating"><option value="">Any rating</option><option value="6">6 and up</option><option value="7">7 and up</option><option value="8">8 and up</option></select></div></div>
+                    <div class="field" id="bRuntimeField"><label class="field-label" for="bRuntime">Length</label><div class="select-wrap"><select id="bRuntime"><option value="">Any length</option><option value="short">Under 90 min</option><option value="mid">90 to 120 min</option><option value="long">Over 120 min</option></select></div></div>
+                    <div class="field"><label class="field-label" for="bSort">Sort</label><div class="select-wrap"><select id="bSort"><option value="rating">Top rated</option><option value="popular">Most popular</option><option value="new">Newest first</option><option value="old">Oldest first</option></select></div></div>
+                    <button class="link-btn" id="bReset" type="button">Reset filters</button>
+                </div>
+                <div class="browse-grid" id="browseGrid"></div>
+                <div class="browse-more"><button class="btn-ghost" id="bMore" type="button" hidden>Load more</button></div>
+            </div>
+        </div>
+
+        <div id="detailView" class="detail-view" hidden>
+            <div class="container detail-top"><button class="back-btn" id="backBtn" type="button">← Back</button></div>
+            <div id="detailPage"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <div class="footer-logo"><span class="logo-mark"></span>cine<b>scope</b></div>
+                <p>&copy; <span id="year">2026</span> CineScope. This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.</p>
+                <p class="hint-line"><kbd>/</kbd> search · <kbd>←</kbd><kbd>→</kbd> featured · <kbd>esc</kbd> close</p>
+            </div>
+            <div class="footer-right">
+                <button class="contact-toggle" id="contactToggleBtn" type="button" aria-expanded="false" aria-controls="contactDropdown">✉ Contact us</button>
+                <div class="contact-dropdown" id="contactDropdown">
+                    <p>Have a question or feedback? Reach out directly:</p>
+                    <a href="mailto:tonytony372@gmail.com?subject=CineScope%20Feedback" class="gmail-link">tonytony372@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Command-palette search -->
+    <div class="palette" id="palette" hidden>
+        <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search">
+            <input id="paletteInput" type="text" placeholder="Search movies, TV shows, anime…" autocomplete="off" spellcheck="false" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="paletteList">
+            <ul id="paletteList" role="listbox"></ul>
+            <div class="palette-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+        </div>
+    </div>
+
+    <!-- Account -->
+    <div class="modal" id="authModal" hidden>
+        <div class="modal-box auth-box" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+            <button class="modal-close" id="authClose" type="button" aria-label="Close">✕</button>
+            <div id="authOut">
+                <h2 class="auth-title" id="authTitle">Sign in to sync</h2>
+                <p class="muted">Keep your watchlist, watched episodes and services on every device.</p>
+                <button class="btn-ghost auth-google" id="authGoogle" type="button">Continue with Google</button>
+                <p class="auth-or muted small">or use email</p>
+                <form id="authForm" novalidate>
+                    <label class="field"><span class="field-label">Email</span><input class="jump-input auth-input" id="authEmail" type="email" autocomplete="email"></label>
+                    <label class="field"><span class="field-label">Password</span><input class="jump-input auth-input" id="authPass" type="password" autocomplete="current-password"></label>
+                    <p class="auth-msg" id="authMsg" role="alert"></p>
+                    <button class="btn-solid" id="authSubmit" type="submit">Sign in</button>
+                </form>
+                <div class="auth-links"><button class="link-btn" id="authSwitch" type="button">New here? Create an account</button><button class="link-btn" id="authReset" type="button">Forgot password?</button></div>
+            </div>
+            <div id="authIn" hidden>
+                <h2 class="auth-title">Your account</h2>
+                <p id="authWho"></p>
+                <p class="muted small" id="syncStatus"></p>
+                <button class="btn-ghost" id="authOutBtn" type="button">Sign out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Surprise me -->
+    <div class="modal" id="surprise" hidden>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-label="Surprise me">
+            <button class="modal-close" id="surpriseClose" type="button" aria-label="Close">✕</button>
+            <div class="slot"><img id="slotImg" alt="" draggable="false"></div>
+            <div class="slot-info" id="slotInfo"></div>
+        </div>
+    </div>
+
+    <!-- Watchlist drawer -->
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Watchlist">
+        <div class="drawer-head">
+            <h2>Your watchlist</h2>
+            <div><button class="link-btn" id="drawerCopy" type="button">Copy list</button><button class="link-btn" id="drawerClear" type="button">Clear all</button><button class="modal-close static" id="drawerClose" type="button" aria-label="Close watchlist">✕</button></div>
+        </div>
+        <div class="drawer-tabs" role="tablist" aria-label="Watchlist view">
+            <button type="button" class="dtab active" role="tab" aria-selected="true" data-wltab="todo">To watch <span id="wlTodoN">0</span></button>
+            <button type="button" class="dtab" role="tab" aria-selected="false" data-wltab="done">Watched <span id="wlDoneN">0</span></button>
+        </div>
+        <ul class="drawer-list" id="drawerList"></ul>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js" defer></script>
+</body>
+</html>
